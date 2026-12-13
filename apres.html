@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carte de prix</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f3f5f9;
+    }
+
+    .pricing {
+      width: 320px;
+      background-color: #fff;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
+      padding: 28px 24px;
+      border-radius: 16px;
+      text-align: center;
+    }
+
+    .title {
+      margin: 0 0 8px;
+      font-size: 22px;
+      color: #1f2937;
+    }
+
+    .price {
+      margin: 0 0 20px;
+      font-size: 36px;
+      font-weight: bold;
+      color: #15803d;
+    }
+
+    .price span {
+      font-size: 16px;
+      font-weight: normal;
+      color: #6b7280;
+    }
+
+    .features {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 22px;
+      text-align: left;
+    }
+
+    .features li {
+      padding: 10px 0 10px 28px;
+      border-bottom: 1px solid #eee;
+      position: relative;
+    }
+
+    .features li::before {
+      content: "✓";
+      position: absolute;
+      left: 4px;
+      color: #15803d;
+      font-weight: bold;
+    }
+
+    .btn {
+      width: 100%;
+      background: #2563eb;
+      color: white;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: #1d4ed8;
+    }
+
+    .btn:disabled {
+      background: #16a34a;
+      cursor: default;
+    }
+
+    .message {
+      min-height: 1.4em;
+      margin: 14px 0 0;
+      color: #166534;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="pricing">
+  <h2 class="title">Basic Plan</h2>
+  <p class="price">$9.99 <span>/ month</span></p>
+
+  <ul class="features">
+    <li>1 GB Storage</li>
+    <li>Basic Support</li>
+    <li>All Core Features</li>
+  </ul>
+
+  <button class="btn" type="button" id="start-trial">Start Trial</button>
+  <p class="message" id="trial-message"></p>
+</div>
+
+<script>
+  const button = document.getElementById("start-trial");
+  const message = document.getElementById("trial-message");
+
+  button.addEventListener("click", function () {
+    button.textContent = "Trial started";
+    button.disabled = true;
+    message.textContent = "Votre essai gratuit est lancé.";
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cartes de prix</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f3f5f9;
+    }
+
+    .plans {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: stretch;
+      gap: 20px;
+      box-sizing: border-box;
+      width: 100%;
+      padding: 24px 16px;
+    }
+
+    .pricing {
+      box-sizing: border-box;
+      flex: 1 1 260px;
+      width: 100%;
+      max-width: 320px;
+      background-color: #fff;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
+      padding: 28px 24px;
+      border-radius: 16px;
+      text-align: center;
+    }
+
+    .title {
+      margin: 0 0 8px;
+      font-size: 22px;
+      color: #1f2937;
+    }
+
+    .price {
+      margin: 0 0 20px;
+      font-size: 36px;
+      font-weight: bold;
+      color: #15803d;
+    }
+
+    .price span {
+      font-size: 16px;
+      font-weight: normal;
+      color: #6b7280;
+    }
+
+    .features {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 22px;
+      text-align: left;
+    }
+
+    .features li {
+      padding: 10px 0 10px 28px;
+      border-bottom: 1px solid #eee;
+      position: relative;
+    }
+
+    .features li::before {
+      content: "✓";
+      position: absolute;
+      left: 4px;
+      color: #15803d;
+      font-weight: bold;
+    }
+
+    .btn {
+      width: 100%;
+      background: #2563eb;
+      color: white;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: #1d4ed8;
+    }
+
+    .btn:disabled {
+      background: #16a34a;
+      cursor: default;
+    }
+
+    .message {
+      min-height: 1.4em;
+      margin: 14px 0 0;
+      color: #166534;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="plans" id="plans"></div>
+
+<script>
+  function Card(title, price, features) {
+    const card = document.createElement("article");
+    card.className = "pricing";
+
+    const heading = document.createElement("h2");
+    heading.className = "title";
+    heading.textContent = title;
+
+    const priceElement = document.createElement("p");
+    priceElement.className = "price";
+    priceElement.append(price);
+    const period = document.createElement("span");
+    period.textContent = " / month";
+    priceElement.append(period);
+
+    const list = document.createElement("ul");
+    list.className = "features";
+    features.forEach(function (feature) {
+      const item = document.createElement("li");
+      item.textContent = feature;
+      list.appendChild(item);
+    });
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "btn";
+    button.textContent = "Start Trial";
+
+    const message = document.createElement("p");
+    message.className = "message";
+
+    button.addEventListener("click", function () {
+      button.textContent = "Trial started";
+      button.disabled = true;
+      message.textContent = "Votre essai " + title + " est lancé.";
+    });
+
+    card.append(heading, priceElement, list, button, message);
+    document.getElementById("plans").appendChild(card);
+  }
+
+  Card("Basic", "$9.99", [
+    "1 GB Storage",
+    "Basic Support",
+    "All Core Features"
+  ]);
+
+  Card("Pro", "$19.99", [
+    "20 GB Storage",
+    "Priority Support",
+    "All Core Features"
+  ]);
+
+  Card("Premium", "$39.99", [
+    "Unlimited Storage",
+    "Dedicated Support",
+    "Advanced Features"
+  ]);
+</script>
+
+</body>
+</html>
